@@ -1,0 +1,12 @@
+{
+  "name": "feed-worthy-social",
+  "description": "Post things people stop for with Claude social media skills for LinkedIn, X, Facebook and Reddit posts that sound human.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Ali Sheikh",
+    "url": "https://rankarrow.com"
+  },
+  "homepage": "https://github.com/threadali/feed-worthy-social-claude-skills",
+  "repository": "https://github.com/threadali/feed-worthy-social-claude-skills",
+  "license": "MIT"
+}
