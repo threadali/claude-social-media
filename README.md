@@ -1,6 +1,6 @@
-# Feed Worthy · Claude Social Media Skills
+# Feed Worthy · Claude Social Media Skills and Agents
 
-Post things people stop for with Claude social media skills for LinkedIn, X, Facebook and Reddit posts that sound human.
+Post things people stop for with Claude social media skills and agents for LinkedIn, X, Facebook and Reddit posts that sound human.
 
 Work in progress. Not ready to install yet.
 
