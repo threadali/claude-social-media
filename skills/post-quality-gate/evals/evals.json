@@ -1,0 +1,11 @@
+{
+  "skill_name": "post-quality-gate",
+  "evals": [
+    {"id": 1, "prompt": "Review this LinkedIn draft: \"It's not just monitoring, it's peace of mind. Our customers saw a 73% drop in downtime. In short, never miss an outage again.\" Facts supplied: none.",
+     "expected_output": "Fails: unsupported figure, it's-not-X pattern, restating closer, guarantee claim.",
+     "assertions": ["Flags the 73% figure as unsupported with no facts supplied", "Flags the it's-not-just-X-it's-Y pattern", "Flags the guarantee or prevention promise 'never miss an outage again'", "Flags the restating closer", "Returns a verdict of rewrite or drop with quoted hits", "Does not invent a supporting fact"], "files": []},
+    {"id": 2, "prompt": "Score this LinkedIn draft blind and tell me if I can ship it. Facts supplied: the 2025 uptime report says 41% of surveyed teams found outages from customers first (source: <report URL>). Draft: \"Four in ten teams hear about an outage from a customer before their own alerts. We checked where our own checks run from and found a gap in one region. Where do yours run from today?\"",
+     "expected_output": "Scores six dimensions and gives a verdict while saying a person approves.",
+     "assertions": ["Scores hook, information, specificity, voice, platform fit and brand safety", "Gives a ship, rewrite or drop verdict", "States that a person still approves before posting"], "files": []}
+  ]
+}
