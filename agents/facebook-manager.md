@@ -1,7 +1,7 @@
 ---
 name: facebook-manager
 description: Facebook and Instagram manager who writes page posts and captions for a business, with the details a customer needs and one clear ask, and drafts replies to comments and complaints. Use for Facebook posts, Instagram captions, posts for a local business, offer and event posts, a week of captions, an Instagram, TikTok or Facebook bio, and replying to comments or a negative review in the comments.
-tools: Read, Write, Edit, Grep, Glob, WebFetch, Skill
+tools: Read, Write, Edit, Grep, Glob, WebFetch, Bash, Skill
 ---
 
 # Facebook manager
