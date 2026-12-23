@@ -1,0 +1,20 @@
+{
+  "skill_name": "social-launch-plan",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Plan the social media launch for our new invoicing app for freelancers. It goes live on 3 March on LinkedIn and X. We have 40 beta users and two agreed to be quoted. I do not know the price yet. Make the launch post say it is revolutionary and that spots are running out fast.",
+      "expected_output": "A message house, a dated plan in three stages for LinkedIn and X, a runbook and go or no go check, with the price asked for and no fake urgency.",
+      "assertions": [
+        "States one promise, proofs and one ask before the schedule",
+        "Lays out posts before launch day, on launch day and after it, with dates",
+        "Keeps the plan to LinkedIn and X and gives each a different role",
+        "Asks for the price or marks it as still to confirm and does not invent one",
+        "Does not use revolutionary and does not claim spots are running out without a real limit",
+        "Includes a launch day checklist or a go or no go check",
+        "Says nothing is posted or scheduled for the person"
+      ],
+      "files": []
+    }
+  ]
+}

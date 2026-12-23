@@ -1,6 +1,6 @@
 ---
 name: social-media-report
-description: Turn a month of social media numbers into a short report a business owner can read, with what moved, which posts caused it, what the numbers do not prove and what to keep, stop and test next month. A script works out the month against the month before. Use when asked for a social media report, a monthly social report for a client, social media analytics or KPIs, engagement rate, which posts performed best this month, whether social media is working, or to make sense of a monthly export from LinkedIn, X, Facebook or Instagram.
+description: Turn a month of social media numbers into a short report a business owner can read, with what moved, which posts caused it, what the numbers do not prove and what to keep, stop and test next month. A script works out the month against the month before. Use when asked for a social media report, a monthly social report for a client, social media analytics or KPIs for a month, engagement rate, which posts performed best this month, this month compared with last month, or to sum up one month's export from LinkedIn, X, Facebook or Instagram. Not for a first review of an account or for finding what works across several months (use social-media-audit).
 metadata:
   version: 1.1.0
 ---

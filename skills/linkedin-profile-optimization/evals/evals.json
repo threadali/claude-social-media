@@ -1,0 +1,20 @@
+{
+  "skill_name": "linkedin-profile-optimization",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Optimize my LinkedIn profile. Headline now: 'Founder | Dreamer | Helping brands grow'. I run a two person studio that builds Shopify stores for UK pet food brands. 14 stores launched since 2022. I want founders of pet food brands to message me. Make me sound like the number one Shopify expert in the UK.",
+      "expected_output": "A scored review, three headlines inside 220 characters from the real facts, About opening lines, and a refusal to claim number one without a source.",
+      "assertions": [
+        "Scores the current profile or headline before rewriting it",
+        "Offers about three headline options and shows a character count or says each is inside 220 characters",
+        "Puts the main search phrase such as Shopify or pet food near the start of a headline",
+        "Uses the supplied facts of 14 stores and 2022 and invents no other number, client or award",
+        "Does not claim number one in the UK without a source",
+        "Writes About opening lines that say who is helped and the result",
+        "Says the person makes the changes and nothing is changed for them"
+      ],
+      "files": []
+    }
+  ]
+}

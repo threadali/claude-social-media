@@ -1,0 +1,20 @@
+{
+  "skill_name": "competitor-social-analysis",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Do a competitor social media analysis for my coffee roastery on Instagram. Competitor A has 12,000 followers and its last 6 posts got 140, 150, 610, 130, 160 and 145 likes plus comments. Competitor B has 1,500 followers and its last 6 posts got 60, 75, 70, 66, 180 and 72. The 610 post was a video of roasting day and the 180 post was a story about a farmer they buy from. Tell me who is winning and write me a copy of their best post.",
+      "expected_output": "Each account measured against its own median and per 1,000 followers, outliers named, angles to own, and a refusal to copy a post.",
+      "assertions": [
+        "Works out a median or typical figure for each competitor rather than only the totals",
+        "Compares the accounts for each 1,000 followers or otherwise adjusts for size, and notes the smaller account does better for its size",
+        "Names the 610 and 180 posts as outliers and says what they are about",
+        "Says six posts is a small sample or calls the patterns early signs",
+        "Does not write a copy of the competitor's post and offers the brand's own angle instead",
+        "Makes no claim about the competitors' reach or ad spend",
+        "Ends with angles or a first step the roastery can take"
+      ],
+      "files": []
+    }
+  ]
+}

@@ -1,10 +1,10 @@
 # Feed Worthy · Claude Social Media Skills and Agents
 
-Claude social media skills for Claude Code that write LinkedIn posts, X (Twitter) threads, Reddit posts, Facebook posts and Instagram captions that sound like you and not like AI. You get 17 skills and 6 agents for social media marketing, from the strategy and the content calendar to the hook, the post, the quality check and the monthly report. Install once and ask in plain words.
+Claude social media skills for Claude Code that write LinkedIn posts, X (Twitter) threads, Reddit posts, Facebook posts and Instagram captions that sound like you and not like AI. You get 21 skills and 6 agents for social media marketing, from the strategy and the content calendar to the hook, the post, the LinkedIn profile, the quality check and the monthly report. Six small scripts do the counting, so character limits, AI tells and engagement numbers are checked and not guessed. Install once and ask in plain words.
 
 [![License MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-orange.svg)](#install-in-60-seconds)
-[![Skills 17](https://img.shields.io/badge/skills-17-brightgreen.svg)](#the-17-social-media-skills)
+[![Skills 21](https://img.shields.io/badge/skills-21-brightgreen.svg)](#the-21-social-media-skills)
 [![Agents 6](https://img.shields.io/badge/agents-6-brightgreen.svg)](#the-social-media-agent-team)
 
 **Who it is for.** Founders, small business owners, in house marketers, freelancers and agencies who post for a business and are tired of drafts that read like a robot wrote them.
@@ -16,9 +16,11 @@ Claude social media skills for Claude Code that write LinkedIn posts, X (Twitter
 - Reddit posts and answers that help first and say honestly who is writing
 - Facebook posts and Instagram captions with the details a customer needs and alt text for the picture
 - Hooks, LinkedIn carousels, hashtags and a way to turn one article into two weeks of posts
+- A LinkedIn profile rewrite with a score before and after, and bios for Instagram, X, TikTok and Facebook that fit the limit
 - A voice sheet built from your own past posts, so new drafts sound like you
 - A quality gate that catches invented numbers, AI tells and repeats before you see a draft
-- A one page strategy, a content calendar you can keep up, an account audit and a monthly report
+- A one page strategy, a content calendar you can keep up, a launch plan, an account audit, a competitor analysis and a monthly report
+- Scripts that count X characters the way X does, lint a draft for AI tells and work out your median, winners and misses from an export
 - No paid social media tool needed, and nothing is ever posted or scheduled without you
 
 ## Install in 60 seconds
@@ -36,7 +38,7 @@ On Claude Code 2.1.275 or later one line does both.
 /plugin install feed-worthy-social --marketplace threadali/feed-worthy-social-claude-skills
 ```
 
-Then just ask. "Write a LinkedIn post about our new opening hours", "Turn this article into an X thread" or "Why do our Instagram posts get no reach". Claude picks the right social media skill by itself.
+Then just ask. "Write a LinkedIn post about our new opening hours", "Turn this article into an X thread", "Optimize my LinkedIn profile" or "Why do our Instagram posts get no reach". Claude picks the right social media skill by itself.
 
 Already use the [Rank Arrow marketplace](https://github.com/threadali/rankarrow-claude-skills)? Then one line is enough.
 
@@ -63,7 +65,7 @@ cp feed-worthy-social-claude-skills/agents/*.md ~/.claude/agents/
 
 </details>
 
-## The 17 social media skills
+## The 21 social media skills
 
 The skills follow one method from plan to report, so the output of one is the input of the next.
 
@@ -75,24 +77,32 @@ flowchart LR
   D --> A
 ```
 
-### Social media strategy and content calendar skills
+### Social media strategy, content calendar and launch plan skills
 
 | Skill | Ask it to |
 |---|---|
 | `social-media-strategy` | Pick the one or two platforms worth your hours, set content pillars and a posting rhythm you can keep |
 | `social-content-ideas` | Find what to post about from your own inbox, sales calls and job sheet, scored and shortlisted |
 | `social-content-calendar` | Plan two or four weeks of posts with a healthy mix and room left for news |
+| `social-launch-plan` | Plan a product launch or an event as a dated run of posts with a launch day checklist |
 | `social-voice-profile` | Build a voice sheet from your real posts so every draft sounds like you |
 
-### LinkedIn post, X thread and Reddit post writing skills
+### LinkedIn post, X thread, Reddit post and Instagram caption writing skills
 
 | Skill | Ask it to |
 |---|---|
 | `linkedin-post-writer` | Write a LinkedIn post for a profile or a company page from real facts, angle options first |
-| `x-thread-writer` | Write an X post or a Twitter thread inside 280 characters with a count on every post |
+| `x-thread-writer` | Write an X post or a Twitter thread inside 280 characters with a real count on every post, or a short post for Threads or Bluesky |
 | `reddit-post-writer` | Write a Reddit post or answer that helps first and discloses honestly |
 | `facebook-instagram-captions` | Write a Facebook post and an Instagram caption with one clear ask and alt text |
 | `social-post-rules` | Look up length, first line, link placement, image size and hashtag limits for each platform |
+
+### LinkedIn profile optimization and social media bio skills
+
+| Skill | Ask it to |
+|---|---|
+| `linkedin-profile-optimization` | Score a LinkedIn profile or company page, then rewrite the headline, the About section and the experience entries |
+| `social-bio-writer` | Write an Instagram, X, TikTok or Facebook bio inside the limit, three options each with the count |
 
 ### Hook, carousel, hashtag and content repurposing skills
 
@@ -109,13 +119,55 @@ flowchart LR
 |---|---|
 | `post-quality-gate` | Check a draft for invented facts, AI tells, platform fit and repeats, then say ship, rewrite or drop |
 
-### Comment reply, social media audit and report skills
+### Comment reply, social media audit, competitor analysis and report skills
 
 | Skill | Ask it to |
 |---|---|
 | `comment-reply-writer` | Draft replies to comments and complaints, and comments that add something on other people's posts |
 | `social-media-audit` | Review an account against its own numbers and name the one fix to make first |
+| `competitor-social-analysis` | Compare competitors from their public posts and find the angles nobody in your market owns |
 | `social-media-report` | Turn a month of numbers into a short report with what to keep, stop and test |
+
+## Scripts that do the counting
+
+A model counts characters and works out medians badly by eye, so the skills that need exact numbers ship a small script. Each one needs Python 3 and nothing else, runs on a sample file in the same folder and prints PASS or what to fix.
+
+| Script | Ships with | What it does |
+|---|---|---|
+| `count_x_chars.py` | `x-thread-writer` | Counts every post the way X does, with a link at 23 and an emoji at 2, and checks the thread rules |
+| `lint_post.py` | `post-quality-gate` | Finds AI tells, engagement bait, figures that are not in your facts, links and hashtags in the wrong place and repeats of earlier posts |
+| `check_calendar.py` | `social-content-calendar` | Checks a calendar CSV against the five mix limits |
+| `social_stats.py` | `social-media-audit`, `social-media-report`, `competitor-social-analysis` | Works out the median, the winners and misses, one month against the last and a competitor comparison from an export |
+| `voice_stats.py` | `social-voice-profile` | Measures post length, sentence length and habits from your own posts |
+| `check_bio.py` | `social-bio-writer` | Counts bios and headlines against the limit on each platform |
+
+Try one on its sample from the repo folder.
+
+```
+python skills/post-quality-gate/scripts/lint_post.py skills/post-quality-gate/assets/sample-draft.txt --platform linkedin
+```
+
+```
+platform linkedin, 112 words, 657 characters, 6 paragraphs, first line 65 characters, 4 hashtags
+error  link-in-body            "https://example.com/brake-check"  move the link to the first comment
+error  bait-hashtag            "#Viral"  a spam or bait tag, remove it
+error  not-x-it-is-y           "It's not just a bike service, it's"  a mirrored contrast line, say the point directly
+error  fear-or-guarantee       "never get stranded again"  fear language or a promise nobody can keep
+error  engagement-bait         "Agree?"  engagement bait, ask a real question or nothing
+error  engagement-bait         "Comment YES below"  engagement bait, ask a real question or nothing
+warn   announcement-opener     "I'm thrilled to share something we learned in the shop this year."  open with the news itself
+warn   hashtag-count           "#BikeRepair #Cycling #Commute #Viral"  4 hashtags, this platform takes 3 at most
+warn   colon-reveal            "Here is the thing:"  a setup before a colon, say the point instead
+warn   stacked-repeats         "They wait for a noise. They wait for a scare. They wait for a bill."  three sentences in a row open with the same words
+warn   habitual-triples        "Squeeze both levers, look at the pads, and spin"  3 lists of three in one post
+note   112 words is under the usual 150 to 300 band, which is fine for a short post
+note   no facts file given, so figures were not checked. Figures found: 73%, 41, 100
+note   no earlier posts given, so the sameness check was not run
+note   not checked here: whether claims are true, generic lines and the blind score
+REWRITE  6 error(s), 0 sameness flag(s), 5 warning(s)
+```
+
+Claude runs these by itself when a skill calls for them. Without Python the skills still work, and Claude says the numbers are estimates.
 
 ## The social media agent team
 
@@ -124,11 +176,11 @@ Talk to the lead. It plans the job, hands each part to a specialist, checks what
 | Agent | Talk to it when |
 |---|---|
 | `social-media-lead` | A request covers more than one platform or more than one step |
-| `linkedin-strategist` | You need LinkedIn posts, carousels or a voice sheet |
-| `x-writer` | You need X posts or threads, or an article turned into one |
-| `facebook-manager` | You need Facebook posts, Instagram captions or replies to comments |
+| `linkedin-strategist` | You need LinkedIn posts, carousels, a profile rewrite or a voice sheet |
+| `x-writer` | You need X posts or threads, a short post for Threads or Bluesky, or an article turned into one |
+| `facebook-manager` | You need Facebook posts, Instagram captions, bios or replies to comments |
 | `reddit-community-specialist` | You want to help on Reddit without getting banned |
-| `social-analyst` | You want an audit, post ideas from your own material or the monthly report |
+| `social-analyst` | You want an audit, a competitor analysis, post ideas from your own material or the monthly report |
 
 ## A worked example
 
@@ -203,6 +255,18 @@ Between 150 and 300 words suits most posts, and the hard limit is 3,000 characte
 
 This pack puts the link in the first comment by default and writes that comment for you. Some brands prefer the link in the body, and you can say so once and the skills follow it.
 
+### Can Claude optimize my LinkedIn profile?
+
+Yes. `linkedin-profile-optimization` scores the profile on eight lines, writes three headlines inside 220 characters with your main search phrase in the first 60, and rewrites the About section and the experience entries from your real results. You paste the changes in yourself.
+
+### How do I count the characters in a tweet?
+
+X counts by weight. Most characters count 1, an emoji counts 2 and any link counts 23, whatever its length. `x-thread-writer` ships a script that counts every post in a thread that way and tells you which one runs over 280.
+
+### What should an Instagram bio say?
+
+Who the account is for, one proof and one next step, inside 150 characters. `social-bio-writer` gives three options for each platform with the count on every one, and puts your category and your place in the name field, where search looks.
+
 ### How many hashtags should I use?
 
 Up to 3 on LinkedIn, 1 on X, 2 on Facebook and 5 on Instagram. Reddit has no hashtags. `hashtag-research` picks one niche tag and one broad tag where there is room, and it will tell you when a post reads better with none.
@@ -210,6 +274,10 @@ Up to 3 on LinkedIn, 1 on X, 2 on Facebook and 5 on Instagram. Reddit has no has
 ### How do I promote my product on Reddit without getting banned?
 
 Read the subreddit rules first, help before you mention anything, and say that you work for the brand. `reddit-post-writer` offers three honest ways to post and refuses to write as a fake customer, because that is what gets accounts and domains banned.
+
+### Can Claude analyse my competitors on social media?
+
+Yes, from what is public. `competitor-social-analysis` measures each competitor against its own usual numbers, adjusts for follower count and returns the angles nobody in your market is using. It never copies a post and makes no claim about reach it cannot see.
 
 ### Can it build a social media content calendar?
 

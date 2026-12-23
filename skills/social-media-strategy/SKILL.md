@@ -1,8 +1,8 @@
 ---
 name: social-media-strategy
-description: Build a one page social media strategy with a goal, the one or two platforms worth the effort, three to five content pillars, a posting rhythm the team can keep and the numbers that show it is working. Use when asked for a social media strategy, a social media plan, which platforms a business should be on, content pillars, how often to post, a LinkedIn strategy for a founder or a B2B company, or where to start with social media.
+description: Build a one page social media strategy with a goal, the one or two platforms worth the effort, three to five content pillars, a posting rhythm the team can keep and the numbers that show it is working. Use when asked how often to post on LinkedIn, Instagram, Facebook or X, for a posting frequency, a social media strategy, a social media plan, which platforms a business should be on, content pillars, a LinkedIn strategy for a founder or a B2B company, or where to start with social media.
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Social media strategy
@@ -44,6 +44,23 @@ Most social plans fail because they ask for more posts than the team can make. T
 | Demand | Profile visits, link clicks, messages and leads that mention social |
 | Community | Replies, repeat commenters and posts made by members |
 | Recruiting | Applicants who mention a post |
+
+## A worked example
+The one page for a two person bike repair shop with four hours a week for social. The shop and its numbers are made up for the example.
+
+| Part | Decision |
+|---|---|
+| Goal for twelve weeks | Trust. Demand waits until the page has regular comments |
+| Audience | People who cycle to work in the city |
+| Platforms | Facebook first, for local reach and messages. Instagram second, for photos from the bench. LinkedIn and X are dropped because nobody has the hours |
+| Pillars | Repairs and what we find 40 percent. Safety checks 25 percent. Shop life 20 percent. Offers 15 percent |
+| Rhythm | Three posts a week, two on Facebook and one on Instagram. Four hours would allow four, so three leaves room for replies |
+| Mix | One selling post in five at most |
+| Measure | Comments and saves from local riders. Today a typical post gets 8, taken from the page's own numbers for last month |
+| First two weeks | The job sheet count of brake faults. A two minute brake check. Why a puncture repair costs what it does. A winter tyre verdict. The oldest bike repaired this year. One open slot |
+| Review at week twelve | Is the typical post above 8 comments and saves. Which pillar earned them. Whether the hours held |
+
+Then the first two weeks go to `social-content-calendar`.
 
 ## Rules that matter
 - No promise of follower numbers or reach. Nobody controls the feed.

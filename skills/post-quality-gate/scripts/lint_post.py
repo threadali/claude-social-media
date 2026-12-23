@@ -128,7 +128,12 @@ def sentences(text):
         line = line.strip()
         if not line:
             continue
-        out += [s.strip() for s in re.split(r"(?<=[.!?])\s+(?=[\"\u201c(A-Z0-9])", line) if s.strip()]
+        marker = re.match(r"^(?:[-*\u2022]|\d{1,2}[.)])\s+", line)
+        rest = line[marker.end():] if marker else line
+        parts = [s.strip() for s in re.split(r"(?<=[.!?])\s+(?=[\"\u201c(A-Z0-9])", rest) if s.strip()]
+        if marker and parts:
+            parts[0] = marker.group(0) + parts[0]
+        out += parts
     return out
 
 

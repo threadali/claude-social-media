@@ -1,6 +1,6 @@
 ---
 name: x-thread-writer
-description: Write posts and threads for X (Twitter) that fit the character limit, put the point in the first line and read like a person wrote them, with a real character count on every post from a counting script. Use when asked to write a tweet, an X post, a Twitter thread, tweet ideas from an article or a launch, to turn a blog post into a thread, to shorten a post to 280 characters, to count the characters of a tweet, to fix a thread that loses people after the first post, or to fit a short post to Threads or Bluesky. Load it before writing anything for X, however short.
+description: Write posts and threads for X (Twitter) that fit the character limit, put the point in the first line and read like a person wrote them, with a real character count on every post from a counting script. Use when asked to write a tweet, an X post, a Twitter thread, tweet ideas from an article or a launch, to turn a blog post into a thread, to shorten a post to 280 characters, to count the characters of a tweet, to fix a thread that loses people after the first post, or to write a short post for Threads or Bluesky. Load it before writing anything for X, Threads or Bluesky, however short.
 metadata:
   version: 1.1.0
 ---

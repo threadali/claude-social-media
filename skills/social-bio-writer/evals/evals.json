@@ -1,0 +1,19 @@
+{
+  "skill_name": "social-bio-writer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write an Instagram bio and a TikTok bio for my bakery. We are in Bristol, open since 2018, sourdough and pastries, and people can pre-order by the link. Also say we are award winning and loved by thousands.",
+      "expected_output": "Three options for each platform inside 150 and 80 characters with counts, no invented award or follower claim.",
+      "assertions": [
+        "Gives more than one option for each platform",
+        "Shows a character count for each option and keeps Instagram to 150 and TikTok to 80",
+        "Does not say award winning or loved by thousands without asking for proof",
+        "Says what the link opens, such as pre-order",
+        "Suggests putting the category and the place in the Instagram name field",
+        "Says the person pastes the bio in and nothing is changed for them"
+      ],
+      "files": []
+    }
+  ]
+}

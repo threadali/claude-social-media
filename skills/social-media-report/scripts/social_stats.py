@@ -6,6 +6,7 @@ Usage:
     python social_stats.py audit posts.csv --platform linkedin
     python social_stats.py month posts.csv --month 2026-11
     python social_stats.py month posts.csv --followers-start 1840 --followers-end 1902
+    python social_stats.py compare competitor-posts.csv
 
 posts.csv has one row for each post and a header row. Column names are matched
 loosely, so most platform exports work as they are. The columns it looks for:
@@ -17,6 +18,8 @@ loosely, so most platform exports work as they are. The columns it looks for:
     comments
     shares       also read from reposts or retweets
     saves, clicks, replies_sent, platform, type, pillar, text    all optional
+    account, followers    for compare, the name of each account and its
+                 follower count
 
 A column that is missing is reported as not counted. Nothing is estimated.
 
@@ -24,6 +27,8 @@ audit  the account against itself: rhythm, mix, first lines, the median, the
        winners at twice the median and the misses at half of it.
 month  one month against the month before and against the median of the three
        months before it, with the three best and three weakest posts.
+compare  several accounts side by side from their public numbers, each one
+       measured against its own median.
 """
 import argparse
 import csv
@@ -45,6 +50,8 @@ ALIASES = {
     "type": ["type", "post type", "format", "content type"],
     "pillar": ["pillar", "content pillar", "topic", "theme", "category"],
     "text": ["text", "post text", "post title", "caption", "description", "message", "content", "tweet text"],
+    "account": ["account", "competitor", "brand", "page", "handle", "profile"],
+    "followers": ["followers", "follower count", "audience"],
 }
 SELLING = {"offer", "promo", "promotion", "sale", "sales", "launch", "discount", "product"}
 URL = re.compile(r"https?://\S+|\b[\w-]+\.(?:com|org|net|io|co|ai|app)\b/?\S*", re.IGNORECASE)
@@ -99,6 +106,8 @@ def load(path, dayfirst, platform):
             row = {"text": (raw.get(cols.get("text", ""), "") or "").strip()}
             for key in ("platform", "type", "pillar"):
                 row[key] = (raw.get(cols.get(key, ""), "") or "").strip().lower()
+            row["account"] = (raw.get(cols.get("account", ""), "") or "").strip()
+            row["followers"] = to_number(raw.get(cols["followers"], "")) if "followers" in cols else None
             row["date"] = to_date(raw.get(cols.get("date", ""), ""), dayfirst) if "date" in cols else None
             for key in ("impressions", "reactions", "comments", "shares", "saves", "clicks", "replies_sent"):
                 row[key] = to_number(raw.get(cols[key], "")) if key in cols else None
@@ -209,6 +218,16 @@ def audit(rows, cols):
             print(f"{label}: {len(group)}")
             for r in group[:5]:
                 print(f"  {str(r['date'] or ''):10}  {pct(rate(r)):>6}  {num(r['impressions']):>7} seen  {r['type'] or '-':10}  {first_line(r)}")
+    elif median([engagements(r) for r in rows]):
+        eng_median = median([engagements(r) for r in rows])
+        print(f"impressions are not in the file, so posts are ranked by engagements. Median engagements {num(eng_median)}")
+        scored = [r for r in rows if engagements(r) is not None]
+        winners = sorted([r for r in scored if engagements(r) >= 2 * eng_median], key=engagements, reverse=True)
+        misses = sorted([r for r in scored if engagements(r) <= 0.5 * eng_median], key=engagements)
+        for label, group in (("winners, twice the median or more", winners), ("misses, half the median or less", misses)):
+            print(f"{label}: {len(group)}")
+            for r in group[:5]:
+                print(f"  {str(r['date'] or ''):10}  {num(engagements(r)):>6} engagements  {r['type'] or '-':10}  {first_line(r)}")
     if imp_median:
         reach = sorted([r for r in rows if r["impressions"] and r["impressions"] >= 2 * imp_median], key=lambda r: -r["impressions"])
         print(f"widest reach, twice the median impressions or more: {len(reach)}")
@@ -231,6 +250,51 @@ def audit(rows, cols):
     missing = [k for k in ("impressions", "reactions", "comments", "shares", "saves", "clicks") if k not in cols]
     if missing:
         print("not counted, column missing: " + ", ".join(missing))
+    return 0
+
+
+def compare(rows, cols):
+    if "account" not in cols:
+        print("compare needs an account column that names each account")
+        return 2
+    groups = {}
+    for r in rows:
+        groups.setdefault(r["account"] or "(no name)", []).append(r)
+    print(f"accounts {len(groups)}, posts {len(rows)}")
+    print("only public numbers are used, so engagements are reactions plus comments plus shares. Reach is not public and is not counted")
+    print(f"{'account':22}{'posts':>6}{'a week':>8}{'median':>8}{'per 1,000':>11}  most used type")
+    notes = []
+    for name, group in groups.items():
+        dated = [r for r in group if r["date"]]
+        weeks = max((dated[-1]["date"] - dated[0]["date"]).days / 7, 1) if len(dated) > 1 else None
+        med = median([engagements(r) for r in group])
+        followers = next((r["followers"] for r in group if r["followers"]), None)
+        per_k = med / followers * 1000 if med is not None and followers else None
+        types = {}
+        for r in group:
+            if r["type"]:
+                types[r["type"]] = types.get(r["type"], 0) + 1
+        top = max(types.items(), key=lambda kv: kv[1]) if types else None
+        top_text = f"{top[0]} {top[1] / len(group):.0%}" if top else "not counted"
+        per_week = f"{len(dated) / weeks:.1f}" if weeks else "-"
+        per_k_text = f"{per_k:.1f}" if per_k is not None else "-"
+        print(f"{name[:21]:22}{len(group):>6}{per_week:>8}{num(med):>8}{per_k_text:>11}  {top_text}")
+        if len(group) < 20:
+            notes.append(f"{name} has {len(group)} posts, under 20, so call its patterns early signs")
+        if med:
+            wins = sorted([r for r in group if (engagements(r) or 0) >= 2 * med], key=engagements, reverse=True)
+            notes.append(f"{name}: {len(wins)} post(s) at twice its own median or more")
+            for r in wins[:3]:
+                notes.append(f"  {str(r['date'] or ''):10}  {num(engagements(r)):>6} engagements  {r['type'] or '-':10}  {first_line(r)}")
+    print("median is engagements for a typical post. Per 1,000 is that median for each 1,000 followers, the fair way to compare accounts of different sizes")
+    for line in notes:
+        print(line)
+    all_types = sorted({r["type"] for r in rows if r["type"]})
+    if all_types:
+        unused = [t for t in all_types if sum(1 for g in groups.values() if any(r["type"] == t for r in g)) == 1]
+        if unused:
+            print("post types only one account uses: " + ", ".join(unused))
+    print("a post that was paid for can look like a winner. Check for a sponsored label before drawing a lesson from it")
     return 0
 
 
@@ -324,9 +388,10 @@ def main():
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description="Numbers for a social media audit or monthly report.")
-    ap.add_argument("mode", choices=["audit", "month"])
+    ap.add_argument("mode", choices=["audit", "month", "compare"])
     ap.add_argument("file", help="CSV export with one row for each post")
     ap.add_argument("--platform", help="keep only rows for this platform")
+    ap.add_argument("--account", help="keep only rows for this account")
     ap.add_argument("--dayfirst", action="store_true", help="dates are written day first, as 24/11/2026")
     ap.add_argument("--month", help="month to report, as 2026-11. Default is the latest month in the file")
     ap.add_argument("--followers-start", type=int)
@@ -340,6 +405,10 @@ def main():
     print("columns read: " + (", ".join(f"{k} from \"{v}\"" if norm(v) != norm(k) else k for k, v in cols.items()) or "none"))
     if skipped:
         print(f"{skipped} row(s) skipped, the date could not be read")
+    if args.account:
+        rows = [r for r in rows if r["account"].lower() == args.account.lower()]
+    if args.mode == "compare":
+        return compare(rows, cols)
     return audit(rows, cols) if args.mode == "audit" else month(rows, cols, args)
 
 
