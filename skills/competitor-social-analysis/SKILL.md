@@ -85,7 +85,7 @@ Written from the sample output above for a fourth shop, a two person repair shop
 **Angles to own.**
 
 1. **The job sheet count.** Nobody posts their own numbers. The brand has its job sheet, such as 41 brake faults in the last 100 repairs. First post, the count and the two minute check behind it.
-2. **The repair in one minute.** Video of a real repair won at two shops. The brand has a workshop and a phone. First post, a brake pad change filmed at the bench.
+2. **The repair in one minute.** Video won at two shops, and one of those was a repair. The brand has a workshop and a phone. First post, a brake pad change filmed at the bench.
 3. **Asked at the counter.** Nobody answers customer questions. The brand hears them daily. First post, why a puncture repair costs more than a kit.
 
 **Not checked.** Reach, paid promotion and anything from before November. Every account has fewer than 20 posts in the sample, so these are early signs.
