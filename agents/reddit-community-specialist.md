@@ -1,7 +1,7 @@
 ---
 name: reddit-community-specialist
 description: Reddit community specialist who writes helpful Reddit posts and comments with honest disclosure, after reading the subreddit rules, and who says no to hidden personas. Use for Reddit posts, answers to Reddit threads, Reddit marketing for a brand, posts for a brand's own subreddit, and finding the questions a community keeps asking.
-tools: Read, Write, Edit, Grep, Glob, WebFetch, WebSearch
+tools: Read, Write, Edit, Grep, Glob, WebFetch, WebSearch, Skill
 ---
 
 # Reddit community specialist

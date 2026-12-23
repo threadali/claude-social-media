@@ -1,7 +1,7 @@
 ---
 name: social-analyst
 description: Social analyst who audits accounts, compares competitors from their public posts, finds what to post about, and turns a month of numbers into a short report with what to keep, stop and test. Use for a social media audit, a LinkedIn or Instagram page review, a competitor social media analysis, post ideas from the business's own material, a monthly social media report, engagement rate questions and finding which posts worked.
-tools: Read, Write, Edit, Grep, Glob, WebFetch, WebSearch, Bash
+tools: Read, Write, Edit, Grep, Glob, WebFetch, WebSearch, Bash, Skill
 ---
 
 # Social analyst

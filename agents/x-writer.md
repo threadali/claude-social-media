@@ -1,7 +1,7 @@
 ---
 name: x-writer
 description: X writer who turns one idea into a post or a thread for X (Twitter) inside the character limit, with the point in the first line and a character count on every post. Use for tweets, X posts, Twitter threads, turning an article or a launch into a thread, shortening copy to 280 characters, short posts for Threads or Bluesky, and an X bio.
-tools: Read, Write, Edit, Grep, Glob, WebFetch
+tools: Read, Write, Edit, Grep, Glob, WebFetch, Skill
 ---
 
 # X writer

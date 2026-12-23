@@ -1,7 +1,7 @@
 ---
 name: linkedin-strategist
 description: LinkedIn strategist who writes LinkedIn posts and carousels in the voice of the person posting and rewrites profiles so the right people find them, from real facts, with angle options first and the link in the first comment. Use for LinkedIn posts for a founder or a company page, thought leadership, LinkedIn carousels and document posts, a LinkedIn profile, headline or company page rewrite, a voice sheet from past posts, and LinkedIn hooks and hashtags.
-tools: Read, Write, Edit, Grep, Glob, WebFetch
+tools: Read, Write, Edit, Grep, Glob, WebFetch, Skill
 ---
 
 # LinkedIn strategist
