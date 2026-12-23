@@ -9,6 +9,26 @@ import subprocess
 import sys
 from pathlib import Path
 
+REPO_OF = {
+    "answerable-aeo": "claude-aeo",
+    "page-one-seo": "claude-seo-skills",
+    "seo-agency-autopilot": "claude-seo-agency",
+    "click-magnet-ads": "claude-ads-skills",
+    "converted-cro": "claude-cro",
+    "human-touch-copywriting": "claude-copywriting",
+    "feed-worthy-social": "claude-social-media",
+    "scroll-stopper-video": "claude-video-skills",
+    "inbox-ready-email": "claude-email-marketing",
+    "press-worthy-pr": "claude-digital-pr",
+    "pipeline-full-sales": "claude-sales-skills",
+    "measured-analytics": "claude-ga4-analytics",
+    "pixel-perfect-design": "claude-design-skills",
+    "ship-it-webdev": "claude-web-dev",
+    "fast-lane-performance": "claude-page-speed",
+    "locked-down-security": "claude-website-security",
+    "rankarrow": "claude-marketing-skills",
+}
+
 ROOT = Path(__file__).resolve().parent.parent
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 errors = []
@@ -329,11 +349,11 @@ def check_cross_references(skills, agents):
 def check_readme(plugins, skills, agents):
     readme = read(ROOT / "README.md")
     plugin = json.loads(read(ROOT / ".claude-plugin" / "plugin.json"))["name"]
-    for line in (f"/plugin marketplace add threadali/{plugin}-claude-skills", f"/plugin install {plugin}@{plugin}"):
+    for line in (f"/plugin marketplace add threadali/{REPO_OF[plugin]}", f"/plugin install {plugin}@{plugin}"):
         if line not in readme:
             fail(f"README.md: install line missing ({line})")
     for name in SIBLINGS:
-        if f"threadali/{name}-claude-skills" not in readme:
+        if f"threadali/{REPO_OF[name]}" not in readme:
             fail(f"README.md: no link to the {name} repo")
     for name in skills + agents:
         if f"`{name}`" not in readme:

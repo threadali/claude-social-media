@@ -104,4 +104,4 @@ The verdict first, as ship, rewrite or drop. Then each hit with the rule, its se
 - Checks can be tuned per brand. Record every change with its reason.
 
 ## Related skills
-The platform numbers are in `social-post-rules`. A voice sheet from `social-voice-profile` makes the voice score fair. For long copy such as landing pages and articles use [Human Touch](https://github.com/threadali/human-touch-copywriting-claude-skills).
+The platform numbers are in `social-post-rules`. A voice sheet from `social-voice-profile` makes the voice score fair. For long copy such as landing pages and articles use [Human Touch](https://github.com/threadali/claude-copywriting).
