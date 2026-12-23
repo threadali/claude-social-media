@@ -1,4 +1,4 @@
-# Example: a first LinkedIn post
+# Example of a first LinkedIn post
 
 One request to the plugin in Claude Code, run on 22 December 2026 with Claude Sonnet. The bike repair shop and its numbers are made up for this example. No client is involved.
 
