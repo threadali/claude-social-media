@@ -1,6 +1,6 @@
 ---
 name: linkedin-post-writer
-description: Write a LinkedIn post that sounds like the person posting it, built from real facts, with angle options first, a first line that works before "see more", short paragraphs and the link in the first comment. Use when asked to write a LinkedIn post, a LinkedIn post for a founder or a company page, a thought leadership post, a post about a win, a launch or a lesson, to turn notes into a LinkedIn post, or to fix a LinkedIn post that sounds like AI.
+description: Write a LinkedIn post that sounds like the person posting it, built from real facts, with angle options first, a first line that works before "see more", short paragraphs and the link in the first comment. Use when asked to write a LinkedIn post, a LinkedIn post for a founder or a company page, a thought leadership post, a post about a win, a launch or a lesson, to turn notes into a LinkedIn post, or to fix a LinkedIn post that sounds like AI. Load it before writing any LinkedIn post, however short.
 metadata:
   version: 1.0.0
 ---
@@ -43,6 +43,7 @@ When the facts are missing, ask for them. Do not fill the gap with an invented c
 - No engagement bait such as "comment YES" or "agree?". No tagging people who are not part of the story.
 - No one word lines stacked for drama and no emoji as bullet points unless the voice sheet shows the person writes that way.
 - Do not open with "I'm excited to share". Open with the thing.
+- No setup line that stops on a colon before the point, such as "Here is what I learned". Say the point.
 - Numbers and names come only from the facts supplied.
 - Nothing is posted or scheduled. The person copies the post when happy with it.
 

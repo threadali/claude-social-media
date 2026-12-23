@@ -9,6 +9,7 @@
 | made-up-aphorism | warn | A neat quotable line that says nothing specific |
 | filler-opener | warn | "While X is important", "In today's world", "Let's dive in" |
 | announcement-opener | warn | "I'm thrilled to announce", "Excited to share" |
+| colon-reveal | warn | A setup line that stops on a colon before the point, such as "The part that bothers me:" or "Here is the thing:" |
 | repeated-transition | warn | The same transition opens 2 or more sentences |
 | restating-closer | warn | 3 or more paragraphs and the last opens with "In short" or "Ultimately" |
 | fragments | warn | 3 or more sentences of 3 words or fewer |

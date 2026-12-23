@@ -1,6 +1,6 @@
 ---
 name: facebook-instagram-captions
-description: Write Facebook posts and Instagram captions for a business page, with the hook in the first line, the details a customer needs, one clear ask, alt text for the image and the right number of hashtags. Use when asked for a Facebook post, an Instagram caption, a caption for a photo or a reel, a post for a local business, a promotion or event post, or captions for a week of posts.
+description: Write Facebook posts and Instagram captions for a business page, with the hook in the first line, the details a customer needs, one clear ask, alt text for the image and the right number of hashtags. Use when asked for a Facebook post, an Instagram caption, a caption for a photo or a reel, a post for a local business, a promotion or event post, or captions for a week of posts. Load it before writing any caption, however short.
 metadata:
   version: 1.0.0
 ---

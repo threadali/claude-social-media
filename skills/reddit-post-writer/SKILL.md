@@ -1,6 +1,6 @@
 ---
 name: reddit-post-writer
-description: Write Reddit posts and comments that help first and disclose honestly, with a plain title, an answer in the opening lines and a check of the subreddit rules before anything is drafted. Use when asked to write a Reddit post, answer a Reddit thread, promote a product on Reddit without getting banned, plan Reddit marketing for a brand, write for a brand's own subreddit, or reply as an employee in another subreddit.
+description: Write Reddit posts and comments that help first and disclose honestly, with a plain title, an answer in the opening lines and a check of the subreddit rules before anything is drafted. Use when asked to write a Reddit post, answer a Reddit thread, promote a product on Reddit without getting banned, plan Reddit marketing for a brand, write for a brand's own subreddit, or reply as an employee in another subreddit. Load it before drafting anything for Reddit.
 metadata:
   version: 1.0.0
 ---
