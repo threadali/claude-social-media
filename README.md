@@ -323,7 +323,7 @@ I run an SEO and marketing agency, and social posts are part of the work. These 
 
 ## Contributing
 
-Ideas and fixes are welcome as issues or pull requests. Please follow the [Contributor Covenant](https://www.contributor-covenant.org/). Report security problems privately through GitHub security advisories. To check the repo before a pull request run `python scripts/validate.py`.
+Ideas and fixes are welcome as issues or pull requests. Please follow the [Contributor Covenant](https://www.contributor-covenant.org/). Report security problems privately through GitHub security advisories. To check the repo before a pull request run `python scripts/validate.py`. It runs every script on its sample and checks that the output shown in each skill is still what the script prints. Each skill keeps the phrases its description was tested against in `evals/triggers.json`, and `python scripts/trigger_test.py` explains how to run that test.
 
 ## Credits
 

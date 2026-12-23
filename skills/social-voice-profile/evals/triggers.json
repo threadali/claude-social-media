@@ -1,0 +1,24 @@
+{
+  "skill_name": "social-voice-profile",
+  "should_trigger": [
+    "Make my posts sound like me",
+    "Here are six of my old posts. Learn my writing style",
+    "Create a brand voice guide for our social accounts",
+    "I ghostwrite for our CEO. Capture how she writes",
+    "Every draft sounds too polished and not like me"
+  ],
+  "should_not_trigger": [
+    {
+      "phrase": "Does this post sound like AI?",
+      "use_instead": "post-quality-gate"
+    },
+    {
+      "phrase": "Write a LinkedIn post about our award",
+      "use_instead": "linkedin-post-writer"
+    },
+    {
+      "phrase": "Rewrite my Instagram bio",
+      "use_instead": "social-bio-writer"
+    }
+  ]
+}

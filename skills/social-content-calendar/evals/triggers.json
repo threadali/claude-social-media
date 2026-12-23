@@ -1,0 +1,24 @@
+{
+  "skill_name": "social-content-calendar",
+  "should_trigger": [
+    "Build a content calendar for January",
+    "Give me a 30 day social media plan with a post for each day",
+    "Make a posting schedule for LinkedIn and Facebook",
+    "Plan our posts for the next two weeks",
+    "Check this content calendar CSV for too many sales posts"
+  ],
+  "should_not_trigger": [
+    {
+      "phrase": "Which platforms should we be on?",
+      "use_instead": "social-media-strategy"
+    },
+    {
+      "phrase": "What should I post about?",
+      "use_instead": "social-content-ideas"
+    },
+    {
+      "phrase": "Write Monday's LinkedIn post",
+      "use_instead": "linkedin-post-writer"
+    }
+  ]
+}

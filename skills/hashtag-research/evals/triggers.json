@@ -1,0 +1,24 @@
+{
+  "skill_name": "hashtag-research",
+  "should_trigger": [
+    "Which hashtags should I use for this post?",
+    "How many hashtags on LinkedIn?",
+    "Do hashtags still work on Instagram?",
+    "Clean up this list of 30 hashtags",
+    "Give me hashtags for a bakery in Bristol"
+  ],
+  "should_not_trigger": [
+    {
+      "phrase": "Write the Instagram caption for this photo",
+      "use_instead": "facebook-instagram-captions"
+    },
+    {
+      "phrase": "Do keyword research for my blog",
+      "use_instead": "none"
+    },
+    {
+      "phrase": "What should I post about?",
+      "use_instead": "social-content-ideas"
+    }
+  ]
+}

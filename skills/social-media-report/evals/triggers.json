@@ -1,0 +1,24 @@
+{
+  "skill_name": "social-media-report",
+  "should_trigger": [
+    "Write the monthly social media report for our client",
+    "What was our engagement rate in November?",
+    "Which posts performed best this month?",
+    "Summarise this month's social numbers for my boss",
+    "Compare November with October from this export"
+  ],
+  "should_not_trigger": [
+    {
+      "phrase": "Audit our account and tell me what to fix first",
+      "use_instead": "social-media-audit"
+    },
+    {
+      "phrase": "Make a content calendar for next month",
+      "use_instead": "social-content-calendar"
+    },
+    {
+      "phrase": "Report on our Google Ads spend",
+      "use_instead": "none"
+    }
+  ]
+}

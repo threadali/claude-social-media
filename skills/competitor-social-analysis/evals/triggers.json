@@ -1,0 +1,24 @@
+{
+  "skill_name": "competitor-social-analysis",
+  "should_trigger": [
+    "What are our competitors posting on Instagram?",
+    "Why does our competitor get more engagement than us?",
+    "Do a competitor social media analysis",
+    "Benchmark our LinkedIn against these three companies",
+    "Do a teardown of a rival brand's Instagram"
+  ],
+  "should_not_trigger": [
+    {
+      "phrase": "Audit our own Facebook page",
+      "use_instead": "social-media-audit"
+    },
+    {
+      "phrase": "Analyse my competitors' backlinks",
+      "use_instead": "none"
+    },
+    {
+      "phrase": "Give me post ideas from our own customer questions",
+      "use_instead": "social-content-ideas"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "skill_name": "content-repurposing",
+  "should_trigger": [
+    "Turn this blog post into social posts for each platform",
+    "Repurpose our webinar into LinkedIn posts",
+    "Get me posts out of this podcast transcript",
+    "How do I promote this article on social media?",
+    "We have a case study. Squeeze two weeks of posts from it"
+  ],
+  "should_not_trigger": [
+    {
+      "phrase": "Write one LinkedIn post about our new hire",
+      "use_instead": "linkedin-post-writer"
+    },
+    {
+      "phrase": "Rewrite this article so it ranks better on Google",
+      "use_instead": "none"
+    },
+    {
+      "phrase": "Give me post ideas, I have no content yet",
+      "use_instead": "social-content-ideas"
+    }
+  ]
+}

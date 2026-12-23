@@ -1,0 +1,24 @@
+{
+  "skill_name": "linkedin-post-writer",
+  "should_trigger": [
+    "Write a LinkedIn post about our new opening hours",
+    "Turn these notes into a LinkedIn post for my profile",
+    "Draft a thought leadership post for our founder",
+    "We won a contract with a hospital trust. Post for the company page please",
+    "This LinkedIn post sounds like ChatGPT wrote it. Rewrite it"
+  ],
+  "should_not_trigger": [
+    {
+      "phrase": "Write a LinkedIn headline for me",
+      "use_instead": "linkedin-profile-optimization"
+    },
+    {
+      "phrase": "Make a LinkedIn carousel about our 5 step process",
+      "use_instead": "carousel-writer"
+    },
+    {
+      "phrase": "Write a LinkedIn connection request message",
+      "use_instead": "none"
+    }
+  ]
+}

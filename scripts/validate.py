@@ -13,6 +13,29 @@ ROOT = Path(__file__).resolve().parent.parent
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 errors = []
 
+# Each shipped script, the sample it runs on and the exit code that sample must give.
+SCRIPT_RUNS = [
+    ("skills/x-thread-writer/scripts/count_x_chars.py",
+     ["skills/x-thread-writer/assets/sample-thread.txt"], 1),
+    ("skills/post-quality-gate/scripts/lint_post.py",
+     ["skills/post-quality-gate/assets/sample-draft.txt", "--platform", "linkedin",
+      "--facts", "skills/post-quality-gate/assets/sample-facts.txt",
+      "--earlier", "skills/post-quality-gate/assets/sample-earlier-posts.txt"], 1),
+    ("skills/social-content-calendar/scripts/check_calendar.py",
+     ["skills/social-content-calendar/assets/sample-calendar.csv"], 1),
+    ("skills/social-media-audit/scripts/social_stats.py",
+     ["audit", "skills/social-media-audit/assets/sample-posts.csv"], 0),
+    ("skills/social-media-report/scripts/social_stats.py",
+     ["month", "skills/social-media-report/assets/sample-posts.csv", "--month", "2026-11",
+      "--followers-start", "1840", "--followers-end", "1902"], 0),
+    ("skills/social-voice-profile/scripts/voice_stats.py",
+     ["skills/social-voice-profile/assets/sample-posts.txt"], 0),
+    ("skills/social-bio-writer/scripts/check_bio.py",
+     ["skills/social-bio-writer/assets/sample-bios.txt"], 1),
+    ("skills/competitor-social-analysis/scripts/social_stats.py",
+     ["compare", "skills/competitor-social-analysis/assets/sample-competitor-posts.csv"], 0),
+]
+
 
 def fail(msg):
     errors.append(msg)
@@ -68,6 +91,10 @@ def check_manifests():
             fail(f"marketplace.json: {name} has no source")
         if not entry.get("description"):
             fail(f"marketplace.json: {name} has no description")
+        if name == plugin.get("name"):
+            for key in ("version", "description"):
+                if entry.get(key) != plugin.get(key):
+                    fail(f"marketplace.json: {name} {key} differs from plugin.json")
     if plugin.get("name") not in seen:
         fail("marketplace.json: the plugin in plugin.json is not listed")
     return sorted(seen)
@@ -94,9 +121,16 @@ def check_skills():
             fail(f"skills/{folder.name}: description is over 1024 characters")
         if "Use when" not in desc:
             fail(f"skills/{folder.name}: description does not say when to use the skill")
-        for ref in re.findall(r"`(references/[^`]+)`", body):
+        if re.search(r"[:;\u2014\u2013]| - ", desc):
+            fail(f"skills/{folder.name}: description has punctuation to reword")
+        for ref in re.findall(r"`((?:references|scripts|assets)/[^`\s]+)`", body):
             if not (folder / ref).exists():
                 fail(f"skills/{folder.name}: missing file {ref}")
+        for sub in ("references", "assets", "scripts"):
+            if (folder / sub).exists():
+                for f in sorted((folder / sub).iterdir()):
+                    if f.is_file() and f"{sub}/{f.name}" not in body:
+                        fail(f"skills/{folder.name}: {sub}/{f.name} is never mentioned in SKILL.md")
         names.append(folder.name)
     return names
 
@@ -216,6 +250,68 @@ def check_evals(skills):
             fail(f"skills/{name}/evals/evals.json: no cases")
 
 
+def check_scripts():
+    """Every shipped script runs on its sample and gives the expected exit code."""
+    listed = {script for script, _, _ in SCRIPT_RUNS}
+    for path in sorted((ROOT / "skills").glob("*/scripts/*.py")):
+        if path.relative_to(ROOT).as_posix() not in listed:
+            fail(f"{path.relative_to(ROOT).as_posix()}: script has no sample run in SCRIPT_RUNS")
+    for script, args, want in SCRIPT_RUNS:
+        if not (ROOT / script).exists():
+            fail(f"{script}: missing")
+            continue
+        run = subprocess.run([sys.executable, script] + args, cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+        if run.returncode != want or run.stderr.strip():
+            fail(f"{script}: exit {run.returncode} on its sample, expected {want}. {run.stderr.strip()[:120]}")
+            continue
+        skill_md = ROOT / Path(script).parts[0] / Path(script).parts[1] / "SKILL.md"
+        shown = "\n".join(line.rstrip() for line in read(skill_md).splitlines())
+        printed = "\n".join(line.rstrip() for line in run.stdout.strip().splitlines())
+        if printed not in shown:
+            fail(f"{script}: the sample output shown in SKILL.md is not what the script prints today")
+
+
+def check_shared_files():
+    """A script or sample that ships in two skills must be the same file in both."""
+    seen = {}
+    for path in sorted((ROOT / "skills").glob("*/*/*")):
+        if path.is_file() and path.parent.name in ("scripts", "assets"):
+            key = f"{path.parent.name}/{path.name}"
+            data = path.read_bytes()
+            if key in seen and seen[key][1] != data:
+                fail(f"{path.relative_to(ROOT).as_posix()}: differs from {seen[key][0]}")
+            seen.setdefault(key, (path.relative_to(ROOT).as_posix(), data))
+
+
+def check_triggers(skills):
+    """Every skill keeps the phrases its description was tested against."""
+    for name in skills:
+        path = ROOT / "skills" / name / "evals" / "triggers.json"
+        if not path.exists():
+            fail(f"skills/{name}: no evals/triggers.json")
+            continue
+        try:
+            data = json.loads(read(path))
+        except ValueError as exc:
+            fail(f"skills/{name}/evals/triggers.json: not valid JSON ({exc})")
+            continue
+        if data.get("skill_name") != name:
+            fail(f"skills/{name}/evals/triggers.json: skill_name does not match the folder")
+        if len(data.get("should_trigger", [])) < 5:
+            fail(f"skills/{name}/evals/triggers.json: fewer than 5 phrases that should trigger")
+        misses = data.get("should_not_trigger", [])
+        if len(misses) < 3:
+            fail(f"skills/{name}/evals/triggers.json: fewer than 3 phrases that should not trigger")
+        for item in misses:
+            other = item.get("use_instead") if isinstance(item, dict) else None
+            if not isinstance(item, dict) or not item.get("phrase") or other is None:
+                fail(f"skills/{name}/evals/triggers.json: each should_not_trigger entry needs phrase and use_instead")
+            elif other != "none" and other not in skills:
+                fail(f"skills/{name}/evals/triggers.json: use_instead names {other}, which is not a skill here")
+            elif other == name:
+                fail(f"skills/{name}/evals/triggers.json: use_instead points back at the same skill")
+
+
 def check_cross_references(skills, agents):
     """A skill or agent named in backticks inside another skill or agent must exist."""
     known = set(skills) | set(agents)
@@ -255,9 +351,12 @@ def main():
     check_copy()
     check_private()
     check_evals(skills)
+    check_triggers(skills)
+    check_scripts()
+    check_shared_files()
     check_cross_references(skills, agents)
     check_readme(plugins, skills, agents)
-    print(f"plugins in marketplace {len(plugins)}, skills {len(skills)}, agents {len(agents)}")
+    print(f"plugins in marketplace {len(plugins)}, skills {len(skills)}, agents {len(agents)}, scripts {len(SCRIPT_RUNS)}")
     if errors:
         print(f"FAILED with {len(errors)} problem(s)")
         for e in errors:

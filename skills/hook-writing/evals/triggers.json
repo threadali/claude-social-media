@@ -1,0 +1,24 @@
+{
+  "skill_name": "hook-writing",
+  "should_trigger": [
+    "Give me a better hook for this post",
+    "Write five opening lines for my LinkedIn post",
+    "My first line is weak. Fix it",
+    "Hook ideas for a post about pricing mistakes",
+    "I need a scroll stopping first line for this thread"
+  ],
+  "should_not_trigger": [
+    {
+      "phrase": "Write the whole LinkedIn post about our pricing change",
+      "use_instead": "linkedin-post-writer"
+    },
+    {
+      "phrase": "Write a headline for my landing page",
+      "use_instead": "none"
+    },
+    {
+      "phrase": "Write an email subject line",
+      "use_instead": "none"
+    }
+  ]
+}

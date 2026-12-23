@@ -1,0 +1,24 @@
+{
+  "skill_name": "social-bio-writer",
+  "should_trigger": [
+    "Write an Instagram bio for my bakery",
+    "I need a Twitter bio",
+    "TikTok bio in 80 characters",
+    "Write our Facebook page intro",
+    "Make our bios match across platforms"
+  ],
+  "should_not_trigger": [
+    {
+      "phrase": "Write my LinkedIn headline",
+      "use_instead": "linkedin-profile-optimization"
+    },
+    {
+      "phrase": "Write an Instagram caption for this photo",
+      "use_instead": "facebook-instagram-captions"
+    },
+    {
+      "phrase": "Write an about page for my website",
+      "use_instead": "none"
+    }
+  ]
+}

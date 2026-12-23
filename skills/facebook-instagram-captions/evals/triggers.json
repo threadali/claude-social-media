@@ -1,0 +1,24 @@
+{
+  "skill_name": "facebook-instagram-captions",
+  "should_trigger": [
+    "Write an Instagram caption for this photo of our new menu",
+    "Facebook post for our weekend sale",
+    "Caption for a reel showing the workshop",
+    "Write a week of captions for my salon",
+    "Post about our open day on Facebook and Instagram"
+  ],
+  "should_not_trigger": [
+    {
+      "phrase": "Write my Instagram bio",
+      "use_instead": "social-bio-writer"
+    },
+    {
+      "phrase": "Write a script for a 30 second reel",
+      "use_instead": "none"
+    },
+    {
+      "phrase": "Make an Instagram carousel with 8 slides",
+      "use_instead": "carousel-writer"
+    }
+  ]
+}

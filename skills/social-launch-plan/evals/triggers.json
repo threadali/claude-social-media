@@ -1,0 +1,24 @@
+{
+  "skill_name": "social-launch-plan",
+  "should_trigger": [
+    "Plan the social media launch for our new app",
+    "We open a second shop on 1 March. Plan the posts around it",
+    "Teaser campaign for our product launch",
+    "How do we announce this across LinkedIn and X?",
+    "Give me a launch day checklist for social"
+  ],
+  "should_not_trigger": [
+    {
+      "phrase": "Build a content calendar for a normal month",
+      "use_instead": "social-content-calendar"
+    },
+    {
+      "phrase": "Write the launch post for LinkedIn",
+      "use_instead": "linkedin-post-writer"
+    },
+    {
+      "phrase": "Write the press release for our launch",
+      "use_instead": "none"
+    }
+  ]
+}

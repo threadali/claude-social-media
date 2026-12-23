@@ -1,0 +1,24 @@
+{
+  "skill_name": "comment-reply-writer",
+  "should_trigger": [
+    "Reply to the comments on yesterday's post",
+    "A customer left an angry comment on our Facebook page. What do I say?",
+    "Write a thoughtful comment on this LinkedIn post",
+    "Help me clear 40 unanswered comments",
+    "How should we respond to this negative Instagram comment?"
+  ],
+  "should_not_trigger": [
+    {
+      "phrase": "Write a reply to this customer email",
+      "use_instead": "none"
+    },
+    {
+      "phrase": "Respond to this Google review",
+      "use_instead": "none"
+    },
+    {
+      "phrase": "Write a Reddit post answering this question",
+      "use_instead": "reddit-post-writer"
+    }
+  ]
+}

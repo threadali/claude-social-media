@@ -1,0 +1,24 @@
+{
+  "skill_name": "x-thread-writer",
+  "should_trigger": [
+    "Write a tweet about our new feature",
+    "Turn this blog post into a Twitter thread",
+    "Shorten this to 280 characters",
+    "How many characters is this tweet?",
+    "Write a Bluesky post announcing the meetup"
+  ],
+  "should_not_trigger": [
+    {
+      "phrase": "Write an X bio for my account",
+      "use_instead": "social-bio-writer"
+    },
+    {
+      "phrase": "Write a Reddit post about this",
+      "use_instead": "reddit-post-writer"
+    },
+    {
+      "phrase": "Give me hashtags for this tweet",
+      "use_instead": "hashtag-research"
+    }
+  ]
+}

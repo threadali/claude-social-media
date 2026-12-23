@@ -1,0 +1,24 @@
+{
+  "skill_name": "post-quality-gate",
+  "should_trigger": [
+    "Check this post before I publish it",
+    "Does this sound like AI?",
+    "Score this LinkedIn draft",
+    "Proofread my tweet",
+    "Is this post too similar to what we posted last week?"
+  ],
+  "should_not_trigger": [
+    {
+      "phrase": "Write a LinkedIn post about our award",
+      "use_instead": "linkedin-post-writer"
+    },
+    {
+      "phrase": "Audit our Instagram account",
+      "use_instead": "social-media-audit"
+    },
+    {
+      "phrase": "Edit my 2,000 word blog article",
+      "use_instead": "none"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "skill_name": "social-media-audit",
+  "should_trigger": [
+    "Audit our Instagram account",
+    "Why do our posts get no engagement?",
+    "Review our company's Facebook page",
+    "Here is our LinkedIn export for the last 3 months. What is working?",
+    "Do a social media health check before we plan next quarter"
+  ],
+  "should_not_trigger": [
+    {
+      "phrase": "Write the monthly social report for November",
+      "use_instead": "social-media-report"
+    },
+    {
+      "phrase": "Compare us with our three competitors on Instagram",
+      "use_instead": "competitor-social-analysis"
+    },
+    {
+      "phrase": "Review my LinkedIn profile",
+      "use_instead": "linkedin-profile-optimization"
+    }
+  ]
+}

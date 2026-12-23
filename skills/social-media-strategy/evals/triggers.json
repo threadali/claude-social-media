@@ -1,0 +1,24 @@
+{
+  "skill_name": "social-media-strategy",
+  "should_trigger": [
+    "Which social media platforms should my dental clinic be on?",
+    "Make me a social media strategy for a B2B software startup",
+    "We only have four hours a week for social. Where do we start?",
+    "What content pillars should a landscaping company use?",
+    "How often should we post on LinkedIn?"
+  ],
+  "should_not_trigger": [
+    {
+      "phrase": "Plan what we post each day next month",
+      "use_instead": "social-content-calendar"
+    },
+    {
+      "phrase": "Why are our Instagram posts getting no reach?",
+      "use_instead": "social-media-audit"
+    },
+    {
+      "phrase": "Plan the social posts for our product launch on 3 March",
+      "use_instead": "social-launch-plan"
+    }
+  ]
+}

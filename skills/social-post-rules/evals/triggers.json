@@ -1,0 +1,24 @@
+{
+  "skill_name": "social-post-rules",
+  "should_trigger": [
+    "How long should a LinkedIn post be?",
+    "What is the character limit on X?",
+    "Where should the link go in a Facebook post?",
+    "What image size do I need for Instagram?",
+    "What post formats can a cafe choose from?"
+  ],
+  "should_not_trigger": [
+    {
+      "phrase": "Write a LinkedIn post about our launch",
+      "use_instead": "linkedin-post-writer"
+    },
+    {
+      "phrase": "Check this draft before I post it",
+      "use_instead": "post-quality-gate"
+    },
+    {
+      "phrase": "Which hashtags should I use for this post?",
+      "use_instead": "hashtag-research"
+    }
+  ]
+}

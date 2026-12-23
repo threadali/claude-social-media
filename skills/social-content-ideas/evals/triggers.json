@@ -1,0 +1,24 @@
+{
+  "skill_name": "social-content-ideas",
+  "should_trigger": [
+    "What should I post about this week?",
+    "Give me 10 LinkedIn post ideas for an accounting firm",
+    "I've run out of things to say on social media",
+    "Find post ideas in these sales call notes",
+    "What topics should we cover on Instagram next month?"
+  ],
+  "should_not_trigger": [
+    {
+      "phrase": "Put these ideas into a calendar for January",
+      "use_instead": "social-content-calendar"
+    },
+    {
+      "phrase": "Write me five hooks for this post",
+      "use_instead": "hook-writing"
+    },
+    {
+      "phrase": "Turn this blog post into social posts",
+      "use_instead": "content-repurposing"
+    }
+  ]
+}

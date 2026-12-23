@@ -1,0 +1,24 @@
+{
+  "skill_name": "reddit-post-writer",
+  "should_trigger": [
+    "Write a Reddit post for r/smallbusiness about what we learned",
+    "How do I promote my app on Reddit without getting banned?",
+    "Answer this Reddit thread as someone from our company",
+    "Draft a post for our own subreddit about the outage",
+    "Write a Reddit comment recommending our product as if I were a happy customer"
+  ],
+  "should_not_trigger": [
+    {
+      "phrase": "Write a LinkedIn post about the same topic",
+      "use_instead": "linkedin-post-writer"
+    },
+    {
+      "phrase": "Reply to the comments on our Facebook post",
+      "use_instead": "comment-reply-writer"
+    },
+    {
+      "phrase": "Write a cold email to a prospect",
+      "use_instead": "none"
+    }
+  ]
+}

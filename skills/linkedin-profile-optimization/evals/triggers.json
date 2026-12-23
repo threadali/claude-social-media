@@ -1,0 +1,24 @@
+{
+  "skill_name": "linkedin-profile-optimization",
+  "should_trigger": [
+    "Optimize my LinkedIn profile",
+    "Write me a LinkedIn headline",
+    "Rewrite my LinkedIn About section",
+    "My profile gets views but nobody messages me",
+    "Improve our LinkedIn company page"
+  ],
+  "should_not_trigger": [
+    {
+      "phrase": "Write a LinkedIn post about my promotion",
+      "use_instead": "linkedin-post-writer"
+    },
+    {
+      "phrase": "Write my Instagram bio",
+      "use_instead": "social-bio-writer"
+    },
+    {
+      "phrase": "Write my CV",
+      "use_instead": "none"
+    }
+  ]
+}
