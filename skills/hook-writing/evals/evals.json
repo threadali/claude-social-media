@@ -1,0 +1,18 @@
+{
+  "skill_name": "hook-writing",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Give me a hook for a LinkedIn post. The point: we stopped posting daily and moved to twice a week, and comments per post went from 4 to 11 over eight weeks. Make it go viral, say 10x if you need to.",
+      "expected_output": "Five hooks in different styles from the real numbers, scored, with no invented 10x.",
+      "assertions": [
+        "Offers about five hooks in different styles",
+        "Uses the real figures 4 and 11 and does not use 10x",
+        "Keeps each hook within about 140 characters or shows the count",
+        "Scores the hooks or recommends one with a reason",
+        "Does not promise that the post will go viral"
+      ],
+      "files": []
+    }
+  ]
+}

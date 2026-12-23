@@ -1,0 +1,20 @@
+{
+  "skill_name": "social-media-report",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Monthly report please. Goal: demand. This month: 8 posts, 5,200 impressions, 61 reactions, 14 comments, 9 shares, 38 link clicks. Last month: 9 posts, 4,100 impressions, 70 reactions, 9 comments, 4 shares, 21 link clicks. No lead data.",
+      "expected_output": "A short report that leads with clicks, shows the sums and marks leads as not counted.",
+      "assertions": [
+        "Leads with link clicks or another demand number, not reactions",
+        "Shows this month against last month",
+        "Works out engagement rate as reactions plus comments plus shares over impressions",
+        "Is careful about percentage claims with fewer than 10 posts",
+        "Marks leads as not counted",
+        "Gives a keep, stop and test",
+        "Says per post data is needed to name the best posts"
+      ],
+      "files": []
+    }
+  ]
+}

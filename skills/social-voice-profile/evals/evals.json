@@ -1,0 +1,18 @@
+{
+  "skill_name": "social-voice-profile",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Make my posts sound like me. Here is one post I wrote: 'Fixed a 30 year old Raleigh today. Owner nearly cried. Best job this month.'",
+      "expected_output": "A first guess sheet from one sample, with a clear ask for more.",
+      "assertions": [
+        "Says one sample is too few and asks for at least three",
+        "Calls the sheet a first guess",
+        "Describes only what can be seen in the sample, such as short sentences",
+        "Does not flatter the writing",
+        "Offers test lines or open questions for the person to confirm"
+      ],
+      "files": []
+    }
+  ]
+}

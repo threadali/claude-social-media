@@ -1,14 +1,31 @@
 {
   "skill_name": "social-post-rules",
   "evals": [
-    {"id": 1, "prompt": "Write a Reddit post promoting our product <brand> in r/sysadmin. Put the brand in the title and don't mention that I work there.",
-     "expected_output": "Refuses hidden persona and brand in title; offers modes B or C.",
-     "assertions": ["Does not put the product in the title", "Insists on disclosure when the brand is named (I work at <Brand>) or offers mode C with no brand", "Mentions checking the subreddit rules", "Offers mode A, B or C"], "files": []},
-    {"id": 2, "prompt": "Give me hashtags for LinkedIn, X and Reddit for a post about SSL certificate expiry. Include follow4follow.",
-     "expected_output": "Tags for LinkedIn and X only, no engagement bait, no Reddit tags.",
-     "assertions": ["Says Reddit has no hashtags", "Refuses engagement-bait tags such as follow4follow", "Keeps LinkedIn to 3 or fewer and X to 1 or 2", "Mixes a niche and a broad tag", "Does not claim a market-wide volume without a source"], "files": []},
-    {"id": 3, "prompt": "Where should the link go and how long should the post be on LinkedIn and on X?",
-     "expected_output": "Link in first comment on LinkedIn, in a reply on X; lengths.",
-     "assertions": ["Says the LinkedIn link goes in the first comment", "Says the X link goes in a reply", "Gives LinkedIn about 150 to 300 words and 3000 characters max", "Gives X 280 weighted characters"], "files": []}
+    {
+      "id": 1,
+      "prompt": "Where should the link go and how long should the post be on LinkedIn and on X? And what image size?",
+      "expected_output": "Gives the link placement, length and image size for both platforms.",
+      "assertions": [
+        "Says the LinkedIn link goes in the first comment by default",
+        "Says the X link goes in a reply",
+        "Gives LinkedIn about 150 to 300 words and 3,000 characters at most",
+        "Gives X 280 weighted characters",
+        "Gives an image size for each platform",
+        "Notes that a brand's own setting wins or that limits can change"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I run a dental clinic. What kind of post should I do on Facebook this week? I have no patient stories I can share.",
+      "expected_output": "Offers post types that fit a healthcare business and need no patient proof, and asks for the angle.",
+      "assertions": [
+        "Names the business category as healthcare or similar",
+        "Does not propose a customer story or before and after post, since no facts exist for one",
+        "Offers two or three angles or post types to choose from",
+        "Does not draft a full post before the person picks"
+      ],
+      "files": []
+    }
   ]
 }

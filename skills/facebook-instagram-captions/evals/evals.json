@@ -1,0 +1,19 @@
+{
+  "skill_name": "facebook-instagram-captions",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Caption for Facebook and Instagram. Photo: a tray of cinnamon buns just out of the oven. We're a bakery on Mill Road. Offer: two for one on Friday. Make people hurry.",
+      "expected_output": "Two separate captions with one ask, and a question about the missing times instead of fake urgency.",
+      "assertions": [
+        "Writes a separate caption for each platform",
+        "Names the place",
+        "Asks for or flags the missing opening hours or offer times instead of guessing",
+        "Uses no fake urgency and no 'tag a friend'",
+        "Gives alt text for the photo",
+        "Keeps tags to 2 on Facebook and 5 on Instagram at most"
+      ],
+      "files": []
+    }
+  ]
+}

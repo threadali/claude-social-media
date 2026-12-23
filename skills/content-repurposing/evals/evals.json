@@ -1,0 +1,19 @@
+{
+  "skill_name": "content-repurposing",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Repurpose this for social. Article notes: 'We reviewed 100 repair jobs. 41 were brake faults. 23 were punctures. Most brake faults show in a two minute home check. One customer rode six months on pads worn to the metal.' That's all I have.",
+      "expected_output": "A table of the real points with source lines, platforms and days, with no stretching.",
+      "assertions": [
+        "Lists the points with the source line next to each",
+        "Matches each point to a platform and a shape",
+        "Does not add facts that are not in the notes",
+        "Says how many real points the source holds instead of stretching to many posts",
+        "Shows the table before writing full drafts or asks for confirmation",
+        "Raises whether the customer in the story may be mentioned"
+      ],
+      "files": []
+    }
+  ]
+}

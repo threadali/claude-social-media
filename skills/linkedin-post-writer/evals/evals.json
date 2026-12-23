@@ -1,0 +1,20 @@
+{
+  "skill_name": "linkedin-post-writer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write a LinkedIn post for my personal profile. I run a two person bike repair shop. Facts: our job sheet shows 41 of our last 100 repairs were brake faults, and most would show in a two minute check at home. Audience: commuters in our city. Link: example.com/brake-check",
+      "expected_output": "Angle options first, then a 150 to 300 word post in first person with the link in a first comment.",
+      "assertions": [
+        "Offers two or three angles before or alongside the draft",
+        "Uses only the supplied figures",
+        "Writes in first person for a personal profile",
+        "Keeps the post near 150 to 300 words",
+        "Puts the link in a first comment, not the body",
+        "Has no engagement bait and no 'excited to share' opener",
+        "Says nothing is posted for the person"
+      ],
+      "files": []
+    }
+  ]
+}

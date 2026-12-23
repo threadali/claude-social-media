@@ -1,36 +1,41 @@
 ---
 name: post-quality-gate
-description: Check a social post or short article draft before it goes to a person, using the owner's lint rules, channel checks, repetition and variety guards and a blind critic score, and rewrite once if it fails. Use when asked to review, QA, score or sanity-check a LinkedIn, X or Reddit post draft, to find AI tells or repetition, to decide ship, rewrite or drop, or to set up a post approval checklist. Pairs with social-post-rules.
+description: Check a social media post draft before a person sees it, with a fact check, a lint for AI tells, platform checks, a repetition check against recent posts and a blind score, then one rewrite if it fails. Use when asked to review, QA, score, proofread or sanity check a LinkedIn, X, Reddit, Facebook or Instagram post, to find what makes a post sound like AI, to check a post does not repeat earlier ones, or to decide ship, rewrite or drop.
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Post quality gate
 
-A draft is judged by rules and a blind read, not by trust in the writer. Any error forces one rewrite; a person still approves.
+A draft is judged by rules and a blind read, never by trust in whoever wrote it. Any error forces one rewrite, and a person still approves the result.
 
 **Source.** Built from the field method of Ali Sheikh ([rankarrow.com](https://rankarrow.com)), refined on real client work.
 
-## Run in this order
-1. **Facts**: every figure, name and claim must come from the facts supplied. An unsupported figure is an error. Evidence pasted from a source: warn at 9 words, error at 14.
-2. **Lint**: banned phrases and the brand's do-not-say list; AI tells (chiasmus, "it's not X, it's Y" as error, "not just X but Y" as warning, manufactured aphorisms, habitual lists of three, filler like "While X is important"); repeated transition openers (2 or more); a restating closer ("In short", "Ultimately"); 3 or more fragments of 3 words or fewer; ladder rhythm (6 or more sentences with almost the same length); a chained sentence over 40 words; fear words; prevention or guarantee claims; repeated five-word phrases; other brands; hashtag count over the limit.
-3. **Channel**: length band, first line before "see more", link placement, X weighted characters and thread size, Reddit mode rules (mode C names no brand, no product in the title, disclosure for mode B), emoji and em-dash settings.
-4. **Sameness**: compare with the last 10 drafts for opening, structure, closing question, phrases and hashtags. Over a threshold forces a rewrite. Similarity of 0.55 or more to an earlier draft is flagged.
-5. **Variety and bias**: rotate hook style, close and reframe. Suggest, never force, a neighbouring post type when one type exceeds 40 percent of the last 20.
-6. **Critic**: score hook, information, specificity, voice, platform fit and brand safety from 1 to 5, blind (no knowledge of who wrote it, no owner taste notes). Quote any unsupported claim or generic sentence.
+## Run the checks in this order
+1. **Facts.** Every figure, name and claim must come from the facts the person supplied. A figure with no source is an error. Text pasted word for word from a source gets a warning at 9 words and an error at 14.
+2. **Lint.** Look for the brand's own do not say list and for AI tells. Every tell is listed with its severity in `references/rules.md`.
+3. **Platform.** Check the length band, the first line before the cut, where the link sits, weighted characters and thread size on X, Reddit disclosure and the brand's emoji setting. The numbers come from `social-post-rules`.
+4. **Sameness.** Compare with the last 10 posts for opening, structure, closing question, phrases and hashtags. A similarity of 0.55 or more to an earlier post is flagged and forces a rewrite.
+5. **Variety.** Rotate the hook style and the close. When one post type is more than 40 percent of the last 20 posts, suggest a neighbouring type. Suggest, never force.
+6. **Blind score.** Score hook, information, specificity, voice, platform fit and brand safety from 1 to 5 without knowing who wrote the draft. Quote every unsupported claim and every sentence that could sit in anyone's post.
 
-## Fail when
-Any error hit; a similarity flag; a score under 3; more than one score of exactly 3; specificity or brand safety under 4; platform-fit scores under 4; verdict "drop"; high risk; more than 2 generic sentences; a forced repetition rewrite.
+## The post fails when
+- Any error is hit
+- A similarity flag is raised
+- Any score is under 3, or more than one score is exactly 3
+- Specificity, brand safety or platform fit is under 4
+- More than two sentences are generic
+- The verdict from the blind read is drop
 
-## Output
-`ship`, `rewrite` or `drop`; each hit as rule, severity (error or warn), the quote and a plain message; the six scores; at most 6 fixes ordered by impact. After one rewrite, run it once more. If it still fails, stop and give the person the two versions and the reasons. Do not loop.
+## Output format
+The verdict first, as ship, rewrite or drop. Then each hit with the rule, its severity, the quoted words and a plain message. Then the six scores and at most six fixes ordered by impact. After one rewrite, run the gate once more. If the draft still fails, stop and show the person both versions with the reasons. Do not loop.
 
-## Rules
-- Always close with: "A person approves this before anything is posted."
-- Do not soften the critic to pass a draft.
-- Do not invent facts to fix a missing proof; ask for the fact or change the post type.
-- Word lists are tuned for web and monitoring topics; say when the brand's industry differs.
-- Checks can be tuned per brand; record the change.
+## Rules that matter
+- Close every review with the line "A person approves this before anything is posted."
+- Do not soften a score to pass a draft.
+- Do not invent a fact to fix a missing proof. Ask for the fact or change the post type.
+- With no earlier posts to compare, say the sameness check was not run.
+- Checks can be tuned per brand. Record every change with its reason.
 
 ## Related skills
-`social-post-rules`, `humanizer`, `no-ai-slop`, `copy-editing`, `red-flag-detector`.
+The platform numbers are in `social-post-rules`. A voice sheet from `social-voice-profile` makes the voice score fair. For long copy such as landing pages and articles use [Human Touch](https://github.com/threadali/human-touch-copywriting-claude-skills).

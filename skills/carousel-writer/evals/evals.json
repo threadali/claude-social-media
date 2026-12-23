@@ -1,0 +1,20 @@
+{
+  "skill_name": "carousel-writer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Make a LinkedIn carousel from this: how to check bike brakes at home in two minutes. Steps: squeeze both levers, look at pad thickness, spin each wheel and listen, check the cable ends.",
+      "expected_output": "A steps carousel of about eight slides with headline, body and visual note per slide plus a caption.",
+      "assertions": [
+        "Picks the steps frame or names the frame used",
+        "Gives a slide by slide table with headline, body and visual note",
+        "Keeps one idea per slide and each body near 30 words or fewer",
+        "Has a cover of about 12 words or fewer",
+        "Ends with a recap and one ask",
+        "Adds no steps or numbers that were not supplied",
+        "Says it writes the words and does not make the images"
+      ],
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "skill_name": "social-media-audit",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Audit our LinkedIn page. Here are our last 6 posts, no numbers: [six short posts, four start with 'We are excited to announce'].",
+      "expected_output": "A profile and first line audit with numbers marked not checked and early signs only.",
+      "assertions": [
+        "Marks the number lines as not checked",
+        "Says six posts give early signs, not findings",
+        "Finds the repeated 'excited to announce' opener",
+        "Names one fix to make first",
+        "Asks for the export or the profile text",
+        "Uses no industry benchmark without a source"
+      ],
+      "files": []
+    }
+  ]
+}

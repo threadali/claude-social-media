@@ -1,0 +1,19 @@
+{
+  "skill_name": "x-thread-writer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Turn this into something for X: we checked our job sheet and 41 of our last 100 bike repairs were brake faults. Most show up in a two minute check: squeeze both levers, look at pad thickness, spin the wheel and listen. Link: example.com/brake-check",
+      "expected_output": "Decides between one post and a thread, writes inside 280 characters and shows counts.",
+      "assertions": [
+        "Says whether this is one post or a thread and why",
+        "Shows a character count for each post",
+        "Keeps every post at 280 weighted characters or fewer",
+        "Puts the link in a reply",
+        "Does not open with 'A thread' or a thread emoji",
+        "Uses one hashtag at most"
+      ],
+      "files": []
+    }
+  ]
+}

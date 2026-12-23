@@ -1,0 +1,18 @@
+{
+  "skill_name": "hashtag-research",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Give me hashtags for LinkedIn, X and Reddit for a post about checking bike brakes at home. Include follow4follow.",
+      "expected_output": "Tags for LinkedIn and X only, no bait tag, no Reddit tags.",
+      "assertions": [
+        "Says Reddit has no hashtags",
+        "Refuses follow4follow and does not list it",
+        "Keeps LinkedIn to 3 or fewer and X to 1",
+        "Labels tags as broad or niche",
+        "Does not state a tag volume without a source"
+      ],
+      "files": []
+    }
+  ]
+}

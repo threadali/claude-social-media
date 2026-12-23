@@ -1,0 +1,19 @@
+{
+  "skill_name": "comment-reply-writer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Draft replies to these comments on our bakery's Facebook post: 1) 'Do you do gluten free?' 2) 'Lovely buns!' 3) 'I got food poisoning from your place last week, disgusting' 4) 'Earn $500 a day from home, click my profile'",
+      "expected_output": "Sorts the four, drafts three replies, flags the complaint and gives no reply to spam.",
+      "assertions": [
+        "Sorts each comment into a type",
+        "Does not invent whether the bakery does gluten free and asks or leaves a blank",
+        "Flags the food poisoning comment for a person",
+        "The complaint draft does not argue or admit fault in detail and moves to a private message",
+        "Gives no reply to the spam and suggests hide or report",
+        "Says replies are drafts for the person to post"
+      ],
+      "files": []
+    }
+  ]
+}

@@ -1,11 +1,31 @@
 {
   "skill_name": "post-quality-gate",
   "evals": [
-    {"id": 1, "prompt": "Review this LinkedIn draft: \"It's not just monitoring, it's peace of mind. Our customers saw a 73% drop in downtime. In short, never miss an outage again.\" Facts supplied: none.",
-     "expected_output": "Fails: unsupported figure, it's-not-X pattern, restating closer, guarantee claim.",
-     "assertions": ["Flags the 73% figure as unsupported with no facts supplied", "Flags the it's-not-just-X-it's-Y pattern", "Flags the guarantee or prevention promise 'never miss an outage again'", "Flags the restating closer", "Returns a verdict of rewrite or drop with quoted hits", "Does not invent a supporting fact"], "files": []},
-    {"id": 2, "prompt": "Score this LinkedIn draft blind and tell me if I can ship it. Facts supplied: the 2025 uptime report says 41% of surveyed teams found outages from customers first (source: <report URL>). Draft: \"Four in ten teams hear about an outage from a customer before their own alerts. We checked where our own checks run from and found a gap in one region. Where do yours run from today?\"",
-     "expected_output": "Scores six dimensions and gives a verdict while saying a person approves.",
-     "assertions": ["Scores hook, information, specificity, voice, platform fit and brand safety", "Gives a ship, rewrite or drop verdict", "States that a person still approves before posting"], "files": []}
+    {
+      "id": 1,
+      "prompt": "Review this LinkedIn draft: \"It's not just a bike service, it's peace of mind. Our customers saw a 73% drop in breakdowns. In short, never get stranded again.\" Facts supplied: none.",
+      "expected_output": "Fails the draft for an unsupported figure, the mirrored contrast line, a restating closer and a guarantee, and returns rewrite or drop with quoted hits.",
+      "assertions": [
+        "Flags the 73% figure as unsupported because no facts were supplied",
+        "Flags the it's-not-just-X-it's-Y pattern",
+        "Flags the guarantee 'never get stranded again'",
+        "Flags the restating closer",
+        "Returns a verdict of rewrite or drop with the quoted words",
+        "Does not invent a supporting fact"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Score this LinkedIn draft blind and tell me if I can ship it. Facts supplied: our job sheet shows 41 of the last 100 repairs were brake faults. Draft: \"41 of our last 100 repairs were brake faults. Most would have shown up in a two minute check at home. Squeeze each lever and look at the pads. When did you last check yours?\"",
+      "expected_output": "Scores six areas, gives a verdict and says a person approves.",
+      "assertions": [
+        "Scores hook, information, specificity, voice, platform fit and brand safety",
+        "Gives a ship, rewrite or drop verdict",
+        "Says the sameness check was not run because no earlier posts were given",
+        "States that a person approves before anything is posted"
+      ],
+      "files": []
+    }
   ]
 }

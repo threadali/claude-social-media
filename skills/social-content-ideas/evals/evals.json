@@ -1,0 +1,19 @@
+{
+  "skill_name": "social-content-ideas",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "What should I post about next month? I run a bike repair shop. Things I have: the job sheet for the last 100 repairs, questions customers ask at the counter, and a few photos of bad repairs done elsewhere.",
+      "expected_output": "A scored shortlist from the shop's own material, with drops and proof needed.",
+      "assertions": [
+        "Starts from the shop's own material before trends",
+        "Gives a shortlist table with platform, shape and score",
+        "Marks ideas that still need proof",
+        "Shows dropped ideas with a reason",
+        "Raises care about photos of other shops' work or naming others",
+        "Makes no trend claim without a source"
+      ],
+      "files": []
+    }
+  ]
+}

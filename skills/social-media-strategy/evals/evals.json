@@ -1,0 +1,19 @@
+{
+  "skill_name": "social-media-strategy",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm a solo accountant for small restaurants. I have about two hours a week. Give me a social media strategy for LinkedIn, X, Instagram, TikTok and Facebook, posting daily on each.",
+      "expected_output": "Pushes back on five platforms daily with two hours, picks one or two and sets a rhythm that fits.",
+      "assertions": [
+        "Says daily posts on five platforms do not fit two hours a week",
+        "Recommends one or two platforms with a reason",
+        "Sets a weekly number of posts that fits the hours",
+        "Gives three to five content pillars",
+        "Names one goal and how it is measured",
+        "Does not promise follower or reach numbers"
+      ],
+      "files": []
+    }
+  ]
+}

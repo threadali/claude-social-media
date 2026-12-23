@@ -1,0 +1,19 @@
+{
+  "skill_name": "social-content-calendar",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Build me a 2 week content calendar for LinkedIn, 3 posts a week. Pillars: repairs explained, shop stories, offers. I want every post to be an offer.",
+      "expected_output": "A two week table that keeps selling posts to about one in five and explains why.",
+      "assertions": [
+        "Gives a table with date or day, pillar, post type and topic",
+        "Has six slots across two weeks",
+        "Pushes back on every post being an offer and gives the one in five limit",
+        "Leaves an open slot or says why not",
+        "Marks slots that need proof",
+        "Says nothing is scheduled or posted"
+      ],
+      "files": []
+    }
+  ]
+}
